@@ -11,105 +11,193 @@
             font-family: 'Inter', sans-serif;
             background-color: #f3f4f6;
         }
+        /* Custom scrollbar style for tables */
+        .overflow-x-auto::-webkit-scrollbar {
+            height: 8px;
+        }
+        .overflow-x-auto::-webkit-scrollbar-thumb {
+            background-color: #d1d5db;
+            border-radius: 4px;
+        }
+        .overflow-x-auto::-webkit-scrollbar-track {
+            background-color: #f3f4f6;
+        }
     </style>
 </head>
 <body class="flex items-center justify-center min-h-screen p-4">
 
-    <div class="bg-white rounded-2xl shadow-xl p-8 max-w-lg w-full">
-        <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">Stepped-Up SIP Calculator</h1>
-        <p class="text-center text-gray-500 mb-8">Adjust the values to see your investment projections.</p>
+    <!-- CHANGED max-w-lg to max-w-6xl for much wider screen usage -->
+    <div class="bg-white rounded-2xl shadow-xl p-8 max-w-6xl w-full">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">Stepped-Up SIP Calculator (Accumulation & Withdrawal)</h1>
+        <p class="text-center text-gray-500 mb-8">Adjust the values below to see your investment projections.</p>
 
-        <div class="space-y-6">
-            <!-- Input: Initial Monthly SIP -->
-            <div>
-                <label for="initialSip" class="block text-sm font-medium text-gray-700">Initial Monthly Investment (₹)</label>
-                <input type="number" id="initialSip" value="20000" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50">
-            </div>
+        <!-- INPUTS: Grouped into a responsive grid on larger screens -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- ACCUMULATION PHASE (SIP) INPUTS Column -->
+            <div class="col-span-1">
+                <h2 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2">1. Accumulation Phase (SIP)</h2>
+                <div class="space-y-6">
+                    <!-- Input: Initial Monthly SIP -->
+                    <div>
+                        <label for="initialSip" class="block text-sm font-medium text-gray-700">Initial Monthly Investment (₹)</label>
+                        <input type="number" id="initialSip" value="20000" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50">
+                    </div>
 
-            <!-- Input: Step-up Type Selection -->
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Annual Step-up Type</label>
-                <div class="flex space-x-4">
-                    <label class="flex items-center space-x-2">
-                        <input type="radio" name="stepUpType" id="typeFixed" value="fixed" checked class="text-blue-600 focus:ring-blue-500">
-                        <span class="text-sm text-gray-700">Fixed Amount (₹)</span>
-                    </label>
-                    <label class="flex items-center space-x-2">
-                        <input type="radio" name="stepUpType" id="typePercentage" value="percentage" class="text-blue-600 focus:ring-blue-500">
-                        <span class="text-sm text-gray-700">Percentage Increase (%)</span>
-                    </label>
+                    <!-- Input: Step-up Type Selection -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Annual Step-up Type</label>
+                        <div class="flex space-x-4">
+                            <label class="flex items-center space-x-2">
+                                <input type="radio" name="stepUpType" id="typeFixed" value="fixed" checked class="text-blue-600 focus:ring-blue-500">
+                                <span class="text-sm text-gray-700">Fixed Amount (₹)</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="radio" name="stepUpType" id="typePercentage" value="percentage" class="text-blue-600 focus:ring-blue-500">
+                                <span class="text-sm text-gray-700">Percentage Increase (%)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Input: Annual Step-up Value (Dynamic) -->
+                    <div>
+                        <label for="stepUp" id="stepUpLabel" class="block text-sm font-medium text-gray-700">Annual Step-up (₹)</label>
+                        <input type="number" id="stepUp" value="1000" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50">
+                    </div>
                 </div>
             </div>
 
-            <!-- Input: Annual Step-up Value (Dynamic) -->
-            <div>
-                <label for="stepUp" id="stepUpLabel" class="block text-sm font-medium text-gray-700">Annual Step-up (₹)</label>
-                <input type="number" id="stepUp" value="1000" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50">
+            <!-- WITHDRAWAL PHASE (SWP) INPUTS Column -->
+            <div class="col-span-1">
+                <h2 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2">2. Withdrawal Phase (SWP)</h2>
+                <div class="space-y-6">
+                    <!-- Input: Initial Annual Withdrawal -->
+                    <div>
+                        <label for="initialSwp" class="block text-sm font-medium text-gray-700">Initial Annual Withdrawal (Starting Amount, ₹)</label>
+                        <input type="number" id="initialSwp" value="1500000" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50">
+                    </div>
+                    <!-- Input: Annual Inflation Rate -->
+                    <div>
+                        <label for="inflationRate" class="block text-sm font-medium text-gray-700">Annual Inflation/Withdrawal Step-up (%)</label>
+                        <input type="number" id="inflationRate" value="6" step="0.1" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50">
+                    </div>
+                </div>
             </div>
 
-            <!-- Input: Investment Period -->
-            <div>
-                <label for="years" class="block text-sm font-medium text-gray-700">Investment Period (Years)</label>
-                <input type="number" id="years" value="15" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50">
-            </div>
+            <!-- PERIOD & RATE INPUTS Column -->
+            <div class="col-span-1">
+                <h2 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2">3. Period & Rate</h2>
+                <div class="space-y-6">
+                    <!-- Input: Investment Period (Years) -->
+                    <div>
+                        <label for="years" class="block text-sm font-medium text-gray-700">Investment/Withdrawal Period (Years)</label>
+                        <input type="number" id="years" value="15" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50">
+                    </div>
 
-            <!-- Input: Expected Annual Return -->
-            <div>
-                <label for="rate" class="block text-sm font-medium text-gray-700">Expected Annual Return (%)</label>
-                <input type="number" id="rate" value="12" step="0.1" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50">
+                    <!-- Input: Expected Annual Return -->
+                    <div>
+                        <label for="rate" class="block text-sm font-medium text-gray-700">Expected Annual Return (%)</label>
+                        <input type="number" id="rate" value="12" step="0.1" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50">
+                    </div>
+                </div>
             </div>
         </div>
-
-        <div class="mt-8 pt-6 border-t border-gray-200">
-            <div class="flex flex-col md:flex-row md:space-x-4 space-y-4 md:space-y-0 text-center">
+        
+        <!-- SUMMARY OUTPUTS -->
+        <div class="mt-10 pt-6 border-t border-gray-200">
+            <h2 class="text-xl font-bold text-gray-700 mb-4">Summary</h2>
+            <!-- SIP Summary -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center mb-4">
                 <!-- Output: Total Amount Paid -->
-                <div class="flex-1 bg-gray-100 p-4 rounded-xl shadow-inner">
-                    <p class="text-sm font-semibold text-gray-500">Total Amount Paid</p>
-                    <p id="totalPaid" class="mt-1 text-2xl font-bold text-gray-800">₹0</p>
+                <div class="bg-gray-100 p-4 rounded-xl shadow-inner">
+                    <p class="text-sm font-semibold text-gray-500">Total Investment (SIP)</p>
+                    <p id="totalPaid" class="mt-1 text-xl font-bold text-gray-800">₹0</p>
                 </div>
                 <!-- Output: Total Corpus -->
-                <div class="flex-1 bg-blue-100 p-4 rounded-xl shadow-inner">
-                    <p class="text-sm font-semibold text-blue-800">Total Corpus</p>
-                    <p id="totalCorpus" class="mt-1 text-2xl font-bold text-blue-800">₹0</p>
+                <div class="bg-blue-100 p-4 rounded-xl shadow-inner">
+                    <p class="text-sm font-semibold text-blue-800">Final Corpus (After SIP)</p>
+                    <p id="totalCorpus" class="mt-1 text-xl font-bold text-blue-800">₹0</p>
+                </div>
+                 <!-- Output: Wealth Gained -->
+                <div class="bg-green-100 p-4 rounded-xl shadow-inner">
+                    <p class="text-sm font-semibold text-green-800">Wealth Gained (Returns)</p>
+                    <p id="wealthGained" class="mt-1 text-xl font-bold text-green-800">₹0</p>
                 </div>
             </div>
-             <!-- Output: Wealth Gained -->
-             <div class="mt-4 bg-green-100 p-4 rounded-xl shadow-inner text-center">
-                <p class="text-sm font-semibold text-green-800">Wealth Gained (Returns)</p>
-                <p id="wealthGained" class="mt-1 text-2xl font-bold text-green-800">₹0</p>
+            
+            <!-- SWP Summary -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
+                <h3 class="sm:col-span-2 text-left text-lg font-bold text-gray-700 border-b pb-2 mb-2">SWP Results</h3>
+                <!-- Output: Total Withdrawn -->
+                <div class="bg-yellow-100 p-4 rounded-xl shadow-inner">
+                    <p class="text-sm font-semibold text-yellow-800">Total Withdrawn</p>
+                    <p id="swpTotalWithdrawn" class="mt-1 text-xl font-bold text-yellow-800">₹0</p>
+                </div>
+                <!-- Output: Remaining Corpus -->
+                <div class="bg-purple-100 p-4 rounded-xl shadow-inner">
+                    <p class="text-sm font-semibold text-purple-800">Remaining Corpus</p>
+                    <p id="swpRemainingCorpus" class="mt-1 text-xl font-bold text-purple-800">₹0</p>
+                </div>
             </div>
         </div>
 
-        <!-- New Projection Table Container -->
-        <div id="projectionTableContainer" class="mt-8">
-            <!-- Table will be injected here by JavaScript -->
+        <!-- SIP and SWP Projection Tables Side-by-Side -->
+        <div class="mt-8 pt-8 border-t border-gray-200">
+            <h2 class="text-xl font-bold text-gray-700 mb-4">Detailed Annual Projections</h2>
+            <!-- Increased gap and ensured both columns take half the width -->
+            <div class="flex flex-col lg:flex-row lg:space-x-8 space-y-8 lg:space-y-0">
+                <!-- SIP Projection Table Container (Left/Top) -->
+                <div id="projectionTableContainer" class="w-full lg:w-1/2">
+                    <!-- SIP Table will be injected here by JavaScript -->
+                </div>
+                <!-- SWP Projection Table Container (Right/Bottom) -->
+                <div id="swpProjectionTableContainer" class="w-full lg:w-1/2">
+                    <!-- SWP Table will be injected here by JavaScript -->
+                </div>
+            </div>
         </div>
 
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // SIP Inputs
             const initialSipEl = document.getElementById('initialSip');
             const stepUpEl = document.getElementById('stepUp');
             const yearsEl = document.getElementById('years');
             const rateEl = document.getElementById('rate');
 
+            // SWP Inputs
+            const initialSwpEl = document.getElementById('initialSwp');
+            const inflationRateEl = document.getElementById('inflationRate');
+
+            // SIP Outputs
             const totalPaidEl = document.getElementById('totalPaid');
             const totalCorpusEl = document.getElementById('totalCorpus');
             const wealthGainedEl = document.getElementById('wealthGained');
 
+            // SWP Outputs
+            const swpTotalWithdrawnEl = document.getElementById('swpTotalWithdrawn');
+            const swpRemainingCorpusEl = document.getElementById('swpRemainingCorpus');
+
+            // Table Containers
             const typeFixedEl = document.getElementById('typeFixed');
             const typePercentageEl = document.getElementById('typePercentage');
             const stepUpLabelEl = document.getElementById('stepUpLabel');
             const projectionTableContainer = document.getElementById('projectionTableContainer');
+            const swpProjectionTableContainer = document.getElementById('swpProjectionTableContainer');
 
             // Helper function to format currency
             const formatCurrency = (amount) => {
-                return new Intl.NumberFormat('en-IN', {
+                // Ensure negative amounts are formatted correctly
+                const absAmount = Math.abs(amount);
+                const formatted = new Intl.NumberFormat('en-IN', {
                     style: 'currency',
                     currency: 'INR',
                     maximumFractionDigits: 0
-                }).format(amount);
+                }).format(absAmount);
+                
+                return amount < 0 ? `-${formatted}` : formatted;
             };
 
             function updateStepUpLabel() {
@@ -127,17 +215,22 @@
 
 
             function calculateSIP() {
+                // --- Get SIP Input Values ---
                 const initialSip = parseFloat(initialSipEl.value) || 0;
                 const stepUpValue = parseFloat(stepUpEl.value) || 0;
                 const years = parseInt(yearsEl.value) || 0;
                 const annualRate = parseFloat(rateEl.value) || 0;
                 const isFixedStepUp = typeFixedEl.checked; 
 
+                // --- Input Validation ---
                 if (years <= 0 || initialSip <= 0) {
                     totalPaidEl.textContent = '₹0';
                     totalCorpusEl.textContent = '₹0';
                     wealthGainedEl.textContent = '₹0';
+                    swpTotalWithdrawnEl.textContent = '₹0';
+                    swpRemainingCorpusEl.textContent = '₹0';
                     projectionTableContainer.innerHTML = '';
+                    swpProjectionTableContainer.innerHTML = '';
                     return;
                 }
 
@@ -146,8 +239,9 @@
                 let totalPaid = 0;
                 let totalCorpus = 0;
                 let monthlySip = initialSip;
-                const annualProjections = []; // Array to store data for the table
+                const annualProjections = []; // Array to store SIP data for the table
 
+                // --- SIP Calculation Loop ---
                 for (let i = 1; i <= years; i++) {
                     const paidThisYear = monthlySip * 12;
 
@@ -177,15 +271,24 @@
                     }
                 }
 
-                const wealthGained = totalCorpus - totalPaid;
+                const finalSIPCorpus = totalCorpus;
+                const wealthGained = finalSIPCorpus - totalPaid;
 
-                // 1. Update main totals
+                // 1. Update main SIP totals
                 totalPaidEl.textContent = formatCurrency(totalPaid);
-                totalCorpusEl.textContent = formatCurrency(totalCorpus);
+                totalCorpusEl.textContent = formatCurrency(finalSIPCorpus);
                 wealthGainedEl.textContent = formatCurrency(wealthGained);
 
-                // 2. Generate and display table
-                let tableHTML = `<h2 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2">Annual Projection Details</h2>
+                // 2. Generate and display SIP table
+                generateSipTable(annualProjections);
+
+                // 3. Start SWP Calculation
+                calculateSWP(finalSIPCorpus, years, monthlyRate);
+            }
+
+            function generateSipTable(annualProjections) {
+                // Removed the <h2> tag here as it is now above the flex container
+                let tableHTML = `<h3 class="text-lg font-semibold text-gray-700 mb-3 border-b pb-2">SIP: Investment Growth</h3>
                                  <div class="overflow-x-auto max-h-96">
                                      <table class="min-w-full divide-y divide-gray-200 shadow-lg rounded-xl">
                                          <thead class="bg-gray-50 sticky top-0">
@@ -210,11 +313,100 @@
                 projectionTableContainer.innerHTML = tableHTML;
             }
 
-            // Event listeners for calculation and label update
-            initialSipEl.addEventListener('input', calculateSIP);
-            stepUpEl.addEventListener('input', calculateSIP);
-            yearsEl.addEventListener('input', calculateSIP);
-            rateEl.addEventListener('input', calculateSIP);
+            function calculateSWP(startCorpus, swpYears, monthlyRate) {
+                // --- Get SWP Input Values ---
+                let annualWithdrawal = parseFloat(initialSwpEl.value) || 0;
+                const inflationRate = parseFloat(inflationRateEl.value) / 100 || 0;
+                
+                if (startCorpus <= 0 || annualWithdrawal <= 0) {
+                    swpTotalWithdrawnEl.textContent = '₹0';
+                    swpRemainingCorpusEl.textContent = '₹0';
+                    swpProjectionTableContainer.innerHTML = '';
+                    return;
+                }
+
+                let swpCorpus = startCorpus; // Start with the final SIP corpus
+                let totalWithdrawn = 0;
+                const swpProjections = [];
+
+                // --- SWP Calculation Loop ---
+                for (let i = 1; i <= swpYears; i++) {
+                    const monthlyWithdrawal = annualWithdrawal / 12;
+                    let remainingCorpus = swpCorpus;
+                    
+                    // Monthly Growth and Withdrawal
+                    for (let j = 0; j < 12; j++) {
+                        // 1. Monthly Growth before withdrawal
+                        remainingCorpus = remainingCorpus * (1 + monthlyRate);
+                        
+                        // 2. Monthly Withdrawal
+                        // Ensure we don't withdraw more than the remaining corpus
+                        remainingCorpus = Math.max(0, remainingCorpus - monthlyWithdrawal); 
+                    }
+
+                    totalWithdrawn += annualWithdrawal;
+
+                    swpProjections.push({
+                        year: i,
+                        annualWithdrawal: annualWithdrawal,
+                        remainingCorpus: remainingCorpus
+                    });
+
+                    swpCorpus = remainingCorpus; // Update corpus for next year
+
+                    // 3. Step-up withdrawal for the next year (due to inflation)
+                    if (i < swpYears) {
+                        annualWithdrawal *= (1 + inflationRate);
+                    }
+                }
+
+                // 1. Update main SWP totals
+                swpTotalWithdrawnEl.textContent = formatCurrency(totalWithdrawn);
+                swpRemainingCorpusEl.textContent = formatCurrency(swpCorpus);
+
+                // 2. Generate and display SWP table
+                generateSwpTable(swpProjections, startCorpus);
+            }
+
+            function generateSwpTable(swpProjections, startCorpus) {
+                // Removed the <h2> tag here as it is now above the flex container
+                let tableHTML = `<h3 class="text-lg font-semibold text-gray-700 mb-3 border-b pb-2">SWP: Withdrawal Schedule</h3>
+                                 <div class="overflow-x-auto max-h-96">
+                                     <table class="min-w-full divide-y divide-gray-200 shadow-lg rounded-xl">
+                                         <thead class="bg-gray-50 sticky top-0">
+                                             <tr>
+                                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider rounded-tl-xl">Year</th>
+                                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Annual Withdrawal</th>
+                                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Remaining Corpus</th>
+                                             </tr>
+                                         </thead>
+                                         <tbody class="bg-white divide-y divide-gray-200">
+                                            <tr class="bg-indigo-50 font-semibold">
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Start</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">N/A</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-700">${formatCurrency(startCorpus)}</td>
+                                            </tr>`;
+
+                swpProjections.forEach(p => {
+                    // Highlight the row if the corpus is zero or negative (indicating failure)
+                    const rowClass = p.remainingCorpus <= 0 ? 'bg-red-100' : 'hover:bg-yellow-50';
+
+                    tableHTML += `
+                        <tr class="${rowClass}">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${p.year}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${formatCurrency(p.annualWithdrawal)}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold ${p.remainingCorpus <= 0 ? 'text-red-700' : 'text-purple-600'}">${formatCurrency(p.remainingCorpus)}</td>
+                        </tr>`;
+                });
+
+                tableHTML += `</tbody></table></div>`;
+                swpProjectionTableContainer.innerHTML = tableHTML;
+            }
+
+            // --- Event Listeners and Initial Setup ---
+
+            const allInputs = [initialSipEl, stepUpEl, yearsEl, rateEl, initialSwpEl, inflationRateEl];
+            allInputs.forEach(el => el.addEventListener('input', calculateSIP));
             
             // Listen to radio button changes to update the label AND recalculate
             typeFixedEl.addEventListener('change', () => { updateStepUpLabel(); calculateSIP(); });
