@@ -71,10 +71,10 @@
             <div class="col-span-1">
                 <h2 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2">2. Withdrawal Phase (SWP)</h2>
                 <div class="space-y-6">
-                    <!-- Input: Initial Annual Withdrawal -->
+                    <!-- Input: Initial Monthly Withdrawal -->
                     <div>
-                        <label for="initialSwp" class="block text-sm font-medium text-gray-700">Initial Annual Withdrawal (Starting Amount, ₹)</label>
-                        <input type="number" id="initialSwp" value="1500000" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50">
+                        <label for="initialSwp" class="block text-sm font-medium text-gray-700">Initial Monthly Withdrawal (Starting Amount, ₹)</label>
+                        <input type="number" id="initialSwp" value="125000" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50">
                     </div>
                     <!-- Input: Annual Inflation Rate -->
                     <div>
@@ -315,10 +315,11 @@
 
             function calculateSWP(startCorpus, swpYears, monthlyRate) {
                 // --- Get SWP Input Values ---
-                let annualWithdrawal = parseFloat(initialSwpEl.value) || 0;
+                // Input is now the initial monthly withdrawal amount
+                let currentMonthlyWithdrawal = parseFloat(initialSwpEl.value) || 0;
                 const inflationRate = parseFloat(inflationRateEl.value) / 100 || 0;
                 
-                if (startCorpus <= 0 || annualWithdrawal <= 0) {
+                if (startCorpus <= 0 || currentMonthlyWithdrawal <= 0) {
                     swpTotalWithdrawnEl.textContent = '₹0';
                     swpRemainingCorpusEl.textContent = '₹0';
                     swpProjectionTableContainer.innerHTML = '';
@@ -331,7 +332,8 @@
 
                 // --- SWP Calculation Loop ---
                 for (let i = 1; i <= swpYears; i++) {
-                    const monthlyWithdrawal = annualWithdrawal / 12;
+                    const monthlyWithdrawal = currentMonthlyWithdrawal;
+                    const annualWithdrawal = monthlyWithdrawal * 12; // Calculate annual amount for summary/table
                     let remainingCorpus = swpCorpus;
                     
                     // Monthly Growth and Withdrawal
@@ -356,7 +358,8 @@
 
                     // 3. Step-up withdrawal for the next year (due to inflation)
                     if (i < swpYears) {
-                        annualWithdrawal *= (1 + inflationRate);
+                        // The inflation step-up applies to the monthly withdrawal amount
+                        currentMonthlyWithdrawal *= (1 + inflationRate);
                     }
                 }
 
