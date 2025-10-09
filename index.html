@@ -79,6 +79,12 @@
                 <p id="wealthGained" class="mt-1 text-2xl font-bold text-green-800">₹0</p>
             </div>
         </div>
+
+        <!-- New Projection Table Container -->
+        <div id="projectionTableContainer" class="mt-8">
+            <!-- Table will be injected here by JavaScript -->
+        </div>
+
     </div>
 
     <script>
@@ -95,6 +101,16 @@
             const typeFixedEl = document.getElementById('typeFixed');
             const typePercentageEl = document.getElementById('typePercentage');
             const stepUpLabelEl = document.getElementById('stepUpLabel');
+            const projectionTableContainer = document.getElementById('projectionTableContainer');
+
+            // Helper function to format currency
+            const formatCurrency = (amount) => {
+                return new Intl.NumberFormat('en-IN', {
+                    style: 'currency',
+                    currency: 'INR',
+                    maximumFractionDigits: 0
+                }).format(amount);
+            };
 
             function updateStepUpLabel() {
                 const isFixed = typeFixedEl.checked;
@@ -121,6 +137,7 @@
                     totalPaidEl.textContent = '₹0';
                     totalCorpusEl.textContent = '₹0';
                     wealthGainedEl.textContent = '₹0';
+                    projectionTableContainer.innerHTML = '';
                     return;
                 }
 
@@ -129,13 +146,24 @@
                 let totalPaid = 0;
                 let totalCorpus = 0;
                 let monthlySip = initialSip;
+                const annualProjections = []; // Array to store data for the table
 
                 for (let i = 1; i <= years; i++) {
+                    const paidThisYear = monthlySip * 12;
+
                     // Calculate corpus for the current year
                     for (let j = 0; j < 12; j++) {
                         totalCorpus = (totalCorpus + monthlySip) * (1 + monthlyRate);
                     }
-                    totalPaid += monthlySip * 12;
+                    
+                    totalPaid += paidThisYear; // Update cumulative paid
+
+                    // Store annual projection data for the table
+                    annualProjections.push({
+                        year: i,
+                        annualInvestment: paidThisYear,
+                        endCorpus: totalCorpus
+                    });
                     
                     // Apply Step-up for the next year (if it's not the final year)
                     if (i < years) {
@@ -144,7 +172,6 @@
                             monthlySip += stepUpValue;
                         } else {
                             // Option 2: Percentage increase (applied to the monthly SIP)
-                            // e.g., if stepUpValue is 5%, monthlySip increases by 5%
                             monthlySip *= (1 + stepUpValue / 100);
                         }
                     }
@@ -152,15 +179,35 @@
 
                 const wealthGained = totalCorpus - totalPaid;
 
-                const formatter = new Intl.NumberFormat('en-IN', {
-                    style: 'currency',
-                    currency: 'INR',
-                    maximumFractionDigits: 0
+                // 1. Update main totals
+                totalPaidEl.textContent = formatCurrency(totalPaid);
+                totalCorpusEl.textContent = formatCurrency(totalCorpus);
+                wealthGainedEl.textContent = formatCurrency(wealthGained);
+
+                // 2. Generate and display table
+                let tableHTML = `<h2 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2">Annual Projection Details</h2>
+                                 <div class="overflow-x-auto max-h-96">
+                                     <table class="min-w-full divide-y divide-gray-200 shadow-lg rounded-xl">
+                                         <thead class="bg-gray-50 sticky top-0">
+                                             <tr>
+                                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider rounded-tl-xl">Year</th>
+                                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Annual Investment</th>
+                                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider rounded-tr-xl">Year End Corpus</th>
+                                             </tr>
+                                         </thead>
+                                         <tbody class="bg-white divide-y divide-gray-200">`;
+
+                annualProjections.forEach(p => {
+                    tableHTML += `
+                        <tr class="hover:bg-blue-50">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${p.year}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${formatCurrency(p.annualInvestment)}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600 font-semibold">${formatCurrency(p.endCorpus)}</td>
+                        </tr>`;
                 });
 
-                totalPaidEl.textContent = formatter.format(totalPaid);
-                totalCorpusEl.textContent = formatter.format(totalCorpus);
-                wealthGainedEl.textContent = formatter.format(wealthGained);
+                tableHTML += `</tbody></table></div>`;
+                projectionTableContainer.innerHTML = tableHTML;
             }
 
             // Event listeners for calculation and label update
